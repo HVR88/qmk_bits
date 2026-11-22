@@ -16,3 +16,4 @@ Look up any past version with search (e.g. find `1.0.8`) or by counting lines fo
 1.0.17  2026-10-01
 1.0.18  2026-10-01
 1.0.19  2026-11-22
+1.0.20  2026-11-22

@@ -117,14 +117,27 @@ flash() {
         exit 1
     fi
 
-    echo "Waiting for STM32 DFU bootloader (Ctrl+C to cancel)..."
-    until dfu-util -l 2>/dev/null | grep -q '0483:df11'; do
-        sleep 0.5
+    local attempt max_attempts=3
+
+    for attempt in $(seq 1 "$max_attempts"); do
+        echo "Waiting for STM32 DFU bootloader (attempt $attempt/$max_attempts, Ctrl+C to cancel)..."
+        until dfu-util -l 2>/dev/null | grep -q '0483:df11'; do
+            sleep 0.5
+        done
+
+        # mass-erase:force clears wear-leveled EEPROM (VIA dynamic keymap, RGB, etc.)
+        # before writing firmware. Without this, EEPROM survives flash and overrides keymap.c.
+        if dfu-util -a 0 -s 0x08000000:mass-erase:force:leave -D "$BIN"; then
+            echo "==> Flash OK"
+            return 0
+        fi
+
+        echo "WARNING: Flash failed (partial write). Re-enter the bootloader:"
+        echo "         replug the keyboard, or hold the PCB reset button (under spacebar) while plugging in."
     done
 
-    # mass-erase:force clears wear-leveled EEPROM (VIA dynamic keymap, RGB, etc.)
-    # before writing firmware. Without this, EEPROM survives flash and overrides keymap.c.
-    dfu-util -a 0 -s 0x08000000:mass-erase:force:leave -D "$BIN"
+    echo "ERROR: Flash failed after $max_attempts attempts."
+    exit 1
 }
 
 case "${1:---all}" in
