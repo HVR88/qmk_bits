@@ -32,7 +32,7 @@ This is distinct/different from the **Globe** key.
 
 ### Why this matters
 
-With a keyboard configuration that macOS recognizes through an appropriate Apple keyboard personality, `FF/03` participates in the native Apple Fn behavior, with the mappings below. Globe on third party keyboards does not - _except for single press opening Emoji picker._
+With a keyboard configuration that macOS recognizes through an appropriate Apple keyboard personality, `FF/03` participates in the native Apple Fn behavior, with the mappings below. Globe on third party keyboards does not - _except for single press opening Emoji picker and the Fn + letter shortcuts (QMK needs `KEYBOARD_SHARED_EP = yes`). Fn + arrows, Fn + Delete and Fn + F-keys don't work with Globe, and press + hold then release still opens Emoji picker, unlike a real Apple Fn key._
 
 > [!NOTE]
 >
