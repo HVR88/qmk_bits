@@ -5,7 +5,7 @@ See fauxpark's GIST here: https://gist.github.com/fauxpark/010dcf5d6377c3a71ac98
 <br>
 <br>
 
-## The information and behavior described are current as of macOS&nbsp;27.3 (November 2026)<br>__No claims are made for prior nor future macOS releases.__<br><br>
+## The information and behavior described are current as of macOS&nbsp;27.3 (November 2026)<br>_No claims are made for prior nor future macOS releases._<br><br>
 
 > [!IMPORTANT]
 >### Fn support, and other vendor-defined HID usages (i.e. non-standard), are enabled by macOS only for specific Apple VID/PID combinations recognized during USB enumeration - they're hard-coded into macOS.
